@@ -2,12 +2,13 @@ const express = require("express");
 const mysql = require("mysql2");
 // Configuration de la base de données
 const dbConfig = {
-  host: process.env.DB_HOST || "mysql_container",
+  host: process.env.DB_HOST || "database",
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "root",
   database: process.env.DB_NAME || "projetdb",
 };
 
+console.log(dbConfig);
 let connection;
 // Fonction pour établir une connexion à la base de données
 function connectToDatabase() {
@@ -29,7 +30,9 @@ function connectToDatabase() {
       console.log("Reconnecting to database...");
       connectToDatabase(); // Reconnexion automatique
     } else {
+      //setTimeout(connectToDatabase, 5000);
       throw err;
+      //console.log(err);
     }
   });
 }
